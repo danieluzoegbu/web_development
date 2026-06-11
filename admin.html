@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - StudentBite</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">&#127858;</span>
+                <div>
+                    <h2>StudentBite Admin</h2>
+                    <p>Manage meals and student orders</p>
+                </div>
+            </div>
+
+            <nav class="nav-links">
+                <a href="index.html">Order Food</a>
+                <a href="order-status.html">Check Order</a>
+                <a href="admin.html" class="active">Admin</a>
+                <button type="button" id="logoutBtn" class="nav-button">Logout</button>
+            </nav>
+        </div>
+    </header>
+
+    <main id="adminContent" class="admin-page hidden">
+
+        <section class="admin-hero">
+            <div>
+                <span class="tag">Admin Dashboard</span>
+                <h1>Manage food items and orders</h1>
+                <p>
+                    Add new meals, update availability, check student orders,
+                    and change delivery status from one dashboard.
+                </p>
+            </div>
+        </section>
+
+        <section class="dashboard-cards">
+            <div class="dash-card">
+                <span class="dash-icon">&#127869;</span>
+                <div>
+                    <p>Total Food Items</p>
+                    <h2 id="totalFoods">0</h2>
+                </div>
+            </div>
+
+            <div class="dash-card">
+                <span class="dash-icon">&#9989;</span>
+                <div>
+                    <p>Available Meals</p>
+                    <h2 id="availableFoods">0</h2>
+                </div>
+            </div>
+
+            <div class="dash-card">
+                <span class="dash-icon">&#129534;</span>
+                <div>
+                    <p>Total Orders</p>
+                    <h2 id="totalOrders">0</h2>
+                </div>
+            </div>
+
+            <div class="dash-card">
+                <span class="dash-icon">&#9203;</span>
+                <div>
+                    <p>Pending Orders</p>
+                    <h2 id="pendingOrders">0</h2>
+                </div>
+            </div>
+        </section>
+
+        <section class="admin-layout">
+
+            <div class="admin-form-card">
+                <div class="admin-card-header">
+                    <div>
+                        <h2 id="formTitle">Add New Food</h2>
+                        <p>Create or update meal information.</p>
+                    </div>
+                </div>
+
+                <form id="foodForm" class="admin-food-form">
+                    <input type="hidden" id="foodId">
+
+                    <label>Food Name</label>
+                    <input type="text" id="foodName" placeholder="Example: Jollof Rice with Chicken" maxlength="100" required>
+
+                    <label>Description</label>
+                    <textarea id="foodDescription" placeholder="Short description of the meal"></textarea>
+
+                    <div class="two-inputs">
+                        <div>
+                            <label>Price</label>
+                            <input type="number" id="foodPrice" min="1" step="0.01" placeholder="Example: 2500" required>
+                        </div>
+
+                        <div>
+                            <label>Category</label>
+                            <input type="text" id="foodCategory" value="African Meal" maxlength="50">
+                        </div>
+                    </div>
+
+                    <label>Availability</label>
+                    <select id="foodAvailable">
+                        <option value="1">Available</option>
+                        <option value="0">Unavailable</option>
+                    </select>
+
+                    <div class="form-buttons">
+                        <button type="submit" class="admin-save-btn">Save Food</button>
+                        <button type="button" class="admin-clear-btn" onclick="resetFoodForm()">Clear</button>
+                    </div>
+                </form>
+
+                <p id="foodMessage" class="message"></p>
+            </div>
+
+            <div class="admin-table-card">
+                <div class="admin-card-header">
+                    <div>
+                        <h2>Food Management</h2>
+                        <p>Edit, delete, or check available meals.</p>
+                    </div>
+
+                    <button class="refresh-btn" onclick="loadAdminFoods()">Refresh</button>
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="modern-table">
+                        <thead>
+                            <tr>
+                                <th>Food</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Available</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminFoodTable">
+                            <tr>
+                                <td colspan="5">Loading foods...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="admin-table-card orders-section">
+            <div class="admin-card-header">
+                <div>
+                    <h2>Order Management</h2>
+                    <p>View all orders and update their delivery status.</p>
+                </div>
+
+                <button class="refresh-btn" onclick="loadOrders()">Refresh Orders</button>
+            </div>
+
+            <div class="table-wrapper">
+                <table class="modern-table">
+                    <thead>
+                        <tr>
+                            <th>Order</th>
+                            <th>Customer</th>
+                            <th>Phone</th>
+                            <th>Total</th>
+                            <th>Current Status</th>
+                            <th>Update Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordersTable">
+                        <tr>
+                            <td colspan="6">Loading orders...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>StudentBite &copy; 2026 | Admin Management Dashboard</p>
+    </footer>
+
+    <script src="assets/js/admin.js"></script>
+</body>
+</html>

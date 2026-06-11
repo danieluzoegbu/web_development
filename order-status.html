@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check Order Status</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">&#127858;</span>
+                <div>
+                    <h2>StudentBite</h2>
+                    <p>Track your food order</p>
+                </div>
+            </div>
+
+            <nav class="nav-links">
+                <a href="index.html">Order Food</a>
+                <a href="order-status.html" class="active">Check Order</a>
+                <a href="admin-login.html">Admin</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="status-page">
+
+        <section class="status-hero">
+            <div>
+                <span class="tag">Order Tracking</span>
+                <h1>Check your order status</h1>
+                <p>
+                    Enter your order ID to see whether your food is pending,
+                    preparing, out for delivery, completed, or cancelled.
+                </p>
+            </div>
+        </section>
+
+        <section class="status-layout">
+
+            <div class="status-card">
+                <h2>Find Your Order</h2>
+                <p class="status-help">
+                    Your order ID was shown after you placed your order.
+                    Example: <strong>1</strong>, <strong>2</strong>, or <strong>3</strong>.
+                </p>
+
+                <form id="statusForm" class="status-form">
+                    <label>Order ID</label>
+                    <div class="status-input-row">
+                        <input type="number" id="orderId" min="1" placeholder="Enter order ID" required>
+                        <button type="submit">Check</button>
+                    </div>
+                </form>
+
+                <div class="status-tips">
+                    <h3>Order Status Meaning</h3>
+
+                    <div class="tip-item">
+                        <span class="dot pending"></span>
+                        <p><strong>Pending:</strong> Your order has been received.</p>
+                    </div>
+
+                    <div class="tip-item">
+                        <span class="dot preparing"></span>
+                        <p><strong>Preparing:</strong> Your meal is being prepared.</p>
+                    </div>
+
+                    <div class="tip-item">
+                        <span class="dot delivery"></span>
+                        <p><strong>Out for Delivery:</strong> Your food is on the way.</p>
+                    </div>
+
+                    <div class="tip-item">
+                        <span class="dot completed"></span>
+                        <p><strong>Completed:</strong> Your order has been delivered.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="statusResult" class="result-area">
+                <div class="empty-result">
+                    <div class="empty-icon">&#129534;</div>
+                    <h2>No order selected</h2>
+                    <p>Enter your order ID to display your order details here.</p>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>StudentBite &copy; 2026 | Order Tracking Page</p>
+    </footer>
+
+    <script src="assets/js/status.js"></script>
+</body>
+</html>
